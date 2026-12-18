@@ -156,10 +156,11 @@ export interface FeedPost {
 
 ## 8. Tasks Breakdown
 
-- [x] **Task 1: Configurar fuentes (`Fredoka` y `Nunito`) y estilos globales**
+- [ ] **Task 1: Configurar fuentes (`Fredoka` y `Nunito`) y estilos globales**
   - **Files:** `app/layout.tsx`, `app/globals.css`
   - **Acceptance:** `Fredoka` (400–700) y `Nunito` (400–800, italic 400) cargadas con `next/font/google`, registradas como `--font-fredoka` y `--font-nunito` en `@theme inline`, scrollbar estilizado y fondo `#F6ECDF`.
   - **Verify:** `npx tsc --noEmit`
+  - **Resultado verificación (2026-12-18):** ❌ Falta `Nunito` italic 400: `app/layout.tsx` no declara `style: ["normal", "italic"]` y `document.fonts` en el navegador solo carga `Nunito` 200–1000 normal y `Fredoka` 300–700 normal (CSS generado en `.next/static/chunks/*.css`). El resto se cumple: `@theme inline` mapea `--font-sans`/`--font-display` a `--font-nunito`/`--font-fredoka`, fondo `#F6ECDF` y scrollbar estilizado.
 
 - [x] **Task 2: Crear capa modular de datos ficticios (`app/_data/`)**
   - **Files:** `app/_data/types.ts`, `app/_data/mock.ts`, `app/_data/index.ts`
@@ -185,3 +186,17 @@ export interface FeedPost {
   - **Files:** Capturas en `.playwright-mcp/`
   - **Acceptance:** `npm run build` exitoso, sin errores de ESLint en `app/` ni `components/`, y validación visual en desktop (`1280x800`) y mobile (`375x812` con Drawer cerrado y abierto).
   - **Verify:** `npm run build`, `npm run lint` y Playwright MCP.
+
+## 9. Verificación Independiente (spec-verifier, 2026-12-18)
+
+Verificación con evidencia real sobre el código actual y el build de producción servido localmente (`npm run build` + `npm run start -- -p 3100`). Capturas nuevas en `.playwright-mcp/verify-*.png`.
+
+- **Comandos:** `npx tsc --noEmit` → exit 0; `npm run lint` → exit 0; `npm run build` → exit 0 (Next.js 16.4.3, `/` prerenderizada como estática).
+- **Task 1:** ❌ Ver nota de la tarea: falta `Nunito` italic 400. El patrón `next/font/google` con `variable` en `<html lang="es">` y `@theme inline` coincide con la documentación de Next.js 16 (Context7, `/vercel/next.js`).
+- **Task 2:** ✅ `app/_data/types.ts` coincide con el spec (tipos `readonly`); `mock.ts` contiene Caro Giménez, Sala Soles, 4 ítems de navegación y las 3 publicaciones exactas; selectores y barrel `index.ts` correctos.
+- **Task 3:** ✅ Los 14 íconos del mockup en `components/ui/icons.tsx`, tipados y reutilizables; `Avatar` soporta inicial e ícono.
+- **Task 4:** ✅ Desktop 1280x800: `<aside>` de 248px visible y topbar oculto. Mobile 375x812: topbar con hamburguesa; Drawer de 248x812 en `x=0`, overlay 375x812 (`z-40` bajo el Drawer `z-50`), `Escape` y clic en overlay cierran, scroll del body bloqueado mientras está abierto y `aria-expanded` correcto. Evidencia: `verify-desktop-1280x800.png`, `verify-mobile-375x812-closed.png`, `verify-mobile-375x812-drawer.png` y mediciones DOM con Playwright.
+  - **Observación:** el panel del Drawer no aplica `transition-transform duration-200` (se monta/desmonta con `isOpen &&` en `components/layout/sidebar.tsx`), así que aparece y desaparece sin animación deslizante; el resto del diseño de la sección 6 coincide.
+- **Task 5:** ✅ `app/page.tsx` consume `@/app/_data` y renderiza el layout completo; enlaces y botones estáticos (`href="#"` o `type="button"`).
+- **Task 6:** ✅ `npm run build` y `npm run lint` exitosos; validación visual con Playwright real y revisión de capturas con visión (el MCP de Playwright no estaba expuesto en la sesión). Comparación con `references/pantallas/feed.dc.html` y `references/screenshots/feed.png`: colores, tipografía, medidas, iconos y textos coinciden en desktop. Sin desborde horizontal a 320, 375 y 1280px; 0 errores o avisos de consola. Evidencia: `.playwright-mcp/verify-desktop-1280x800.png`, `verify-mobile-375x812-closed.png`, `verify-mobile-375x812-drawer.png`, `verify-mobile-320x568-closed.png`, `verify-mobile-320x568-drawer.png`.
+- **Líneas LF:** todos los archivos de `app/` y `components/` verificados sin CR (LF).
