@@ -17,6 +17,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Rutas en `app/`; datos mock tipados en `app/_data/`; componentes en `components/{layout,feed,ui}/`.
 - Especificaciones en `specs/`. Flujo: `/spec` para escribirla, aprobarla cambiando `Status` a `Approved`, `/spec-impl` para implementarla.
 - `references/` son mockups de diseño: no se tocan ni se lintean. La UI va en español.
+- Plan de arreglos del bucle de verificación en [PLAN.md](PLAN.md): slices, orden recomendado y criterios de aceptación.
 - `next.config.ts` activa `cacheComponents`, `partialPrefetching` y `experimental.agentFeedback`. Antes de escribir código con `fetch`, `params` o caché, leer la guía en `node_modules/next/dist/docs/`.
 
 ## Comandos
