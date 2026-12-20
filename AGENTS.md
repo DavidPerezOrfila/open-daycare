@@ -29,8 +29,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | `npm run lint` | ESLint (ignora `references/`). Debe quedar en 0 problemas. |
 | `npm run lint:md` | markdownlint-cli2 sobre todos los `.md`. |
 | `npm run lint:all` | ESLint + markdownlint. Gate obligatorio al terminar la implementación. |
+| `npm run test:e2e` | Pruebas e2e con Playwright (`e2e/`). Compila y sirve el build de producción en el puerto 3100. |
 
-Sin tests configurados. Los linters se ejecutan al final, nunca por edición.
+Las pruebas e2e usan Playwright. Si faltan los navegadores, ejecuta `npx playwright install chromium` una vez. Los artefactos de las pruebas se guardan en `.playwright-mcp/test-results/`. Los linters se ejecutan al final, nunca por edición.
 
 ## Herramientas
 
