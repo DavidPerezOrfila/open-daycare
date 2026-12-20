@@ -44,7 +44,10 @@ app/
 
 components/
   layout/
-    sidebar.tsx                → Sidebar fijo en desktop (248px) + Topbar móvil con botón hamburguesa y Drawer lateral deslizable
+    sidebar.tsx                → Server Component: Sidebar fijo en desktop (248px) y montaje del menú móvil
+    sidebar-content.tsx        → Contenido compartido del sidebar (marca, botón de nueva publicación, navegación y perfil)
+    brand.tsx                  → Marca OpenDayCare · Sala Soles reutilizable
+    mobile-nav.tsx             → Client Component: topbar móvil, botón hamburguesa y Drawer lateral con transición, foco y `Escape`
     nav-item.tsx               → Enlace de navegación reutilizable con variante activa/inactiva
   feed/
     feed-header.tsx            → Encabezado ("GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun")
@@ -156,11 +159,13 @@ export interface FeedPost {
 
 ## 8. Tasks Breakdown
 
-- [ ] **Task 1: Configurar fuentes (`Fredoka` y `Nunito`) y estilos globales**
+- [x] **Task 1: Configurar fuentes (`Fredoka` y `Nunito`) y estilos globales**
   - **Files:** `app/layout.tsx`, `app/globals.css`
   - **Acceptance:** `Fredoka` (400–700) y `Nunito` (400–800, italic 400) cargadas con `next/font/google`, registradas como `--font-fredoka` y `--font-nunito` en `@theme inline`, scrollbar estilizado y fondo `#F6ECDF`.
   - **Verify:** `npx tsc --noEmit`
   - **Resultado verificación (2026-12-18):** ❌ Falta `Nunito` italic 400: `app/layout.tsx` no declara `style: ["normal", "italic"]` y `document.fonts` en el navegador solo carga `Nunito` 200–1000 normal y `Fredoka` 300–700 normal (CSS generado en `.next/static/chunks/*.css`). El resto se cumple: `@theme inline` mapea `--font-sans`/`--font-display` a `--font-nunito`/`--font-fredoka`, fondo `#F6ECDF` y scrollbar estilizado.
+  - **Resultado verificación (2026-12-20):** ❌ Sigue faltando `Nunito` italic 400. `app/layout.tsx` no declara `style`, y `document.fonts` en la app servida con `npm run start -- -p 3100` solo registra `Nunito` normal 200–1000 y `Fredoka` normal 300–700. Evidencia: `.playwright-mcp/verify-report.json`.
+  - **Resultado verificación (2026-12-20, corregido):** ✅ `app/layout.tsx` declara `style: ["normal", "italic"]` en `Nunito`; `document.fonts` incluye `Nunito italic 200 1000` (fuente variable, cubre el peso 400) y `Nunito normal`. Evidencia: `.playwright-mcp/verify2-report.json`.
 
 - [x] **Task 2: Crear capa modular de datos ficticios (`app/_data/`)**
   - **Files:** `app/_data/types.ts`, `app/_data/mock.ts`, `app/_data/index.ts`
@@ -173,7 +178,7 @@ export interface FeedPost {
   - **Verify:** `npx tsc --noEmit`
 
 - [x] **Task 4: Crear Sidebar Desktop + Drawer Hamburguesa Mobile (`components/layout/`)**
-  - **Files:** `components/layout/nav-item.tsx`, `components/layout/sidebar.tsx`
+  - **Files:** `components/layout/nav-item.tsx`, `components/layout/sidebar.tsx`, `components/layout/sidebar-content.tsx`, `components/layout/brand.tsx`, `components/layout/mobile-nav.tsx`
   - **Acceptance:** En desktop se muestra el `<aside>` de `248px` idéntico al mockup; en mobile se muestra la barra superior con botón hamburguesa que abre/cierra el Drawer lateral con overlay.
   - **Verify:** `npx tsc --noEmit`
 
@@ -200,3 +205,35 @@ Verificación con evidencia real sobre el código actual y el build de producci�
 - **Task 5:** ✅ `app/page.tsx` consume `@/app/_data` y renderiza el layout completo; enlaces y botones estáticos (`href="#"` o `type="button"`).
 - **Task 6:** ✅ `npm run build` y `npm run lint` exitosos; validación visual con Playwright real y revisión de capturas con visión (el MCP de Playwright no estaba expuesto en la sesión). Comparación con `references/pantallas/feed.dc.html` y `references/screenshots/feed.png`: colores, tipografía, medidas, iconos y textos coinciden en desktop. Sin desborde horizontal a 320, 375 y 1280px; 0 errores o avisos de consola. Evidencia: `.playwright-mcp/verify-desktop-1280x800.png`, `verify-mobile-375x812-closed.png`, `verify-mobile-375x812-drawer.png`, `verify-mobile-320x568-closed.png`, `verify-mobile-320x568-drawer.png`.
 - **Líneas LF:** todos los archivos de `app/` y `components/` verificados sin CR (LF).
+
+## 10. Verificación Independiente (spec-verifier, 2026-12-20)
+
+Verificación con evidencia real sobre el commit `eb72d7f`. Dependencias instaladas con `npm install`; app de producción servida con `npm run build` + `npm run start -- -p 3100` y revisada con Chrome headless mediante `playwright-core` (script `.playwright-mcp/verify.js`). Capturas nuevas en `.playwright-mcp/verify-*.png` y mediciones en `.playwright-mcp/verify-report.json`.
+
+- **Comandos:** `npx tsc --noEmit` → exit 0 (tras `npm run build`; antes del build falla con `TS2304: Cannot find name 'LayoutProps'` porque el tipo lo genera Next.js en `.next/types`); `npm run lint` → exit 0; `npm run lint:md` → exit 0; `npm run build` → exit 0 (Next.js 16.4.3, `/` prerenderizada como estática).
+- **Context7:** `npx ctx7@latest docs /vercel/next.js` confirma que `next/font/google` acepta `style: ['normal', 'italic']` y `variable`; el patrón de `app/layout.tsx` es correcto salvo que no declara `style`.
+- **Task 1:** ❌ `Nunito` italic 400 sigue ausente (`document.fonts` solo registra `Nunito` normal 200–1000 y `Fredoka` normal 300–700). El resto se cumple: `@theme inline`, fondo `#F6ECDF`, scrollbar y fuentes aplicadas (`body` usa `Nunito`, `h1` usa `Fredoka`).
+- **Task 2:** ✅ `app/_data/types.ts`, `mock.ts` e `index.ts` conservan los datos exactos del mockup y los selectores `getCurrentTeacher`, `getClassroomSummary`, `getNavigationItems`, `getFeedPosts` y `getHomeFeedPageData`.
+- **Task 3:** ✅ Los 14 íconos de `components/ui/icons.tsx` están exportados y tipados; `Avatar` acepta inicial o ícono.
+- **Task 4:** ✅ Desktop 1280x800: `<aside>` de 248×800 visible, `header` móvil oculto y `main` con `overflow-y: auto`. Mobile 375x812 y 320x568: topbar con botón `Abrir menú` (`aria-expanded` correcto), Drawer de 248px en `x=0`, overlay de 375×812 con `z-40` bajo el Drawer `z-50`, cierre por overlay y por `Escape`, scroll del body bloqueado mientras está abierto y sin desborde horizontal (`scrollWidth === clientWidth`).
+- **Task 5:** ✅ `app/page.tsx` consume `@/app/_data`, renderiza los 3 posts y los enlaces/botones son estáticos.
+- **Task 6:** ✅ `npm run build`, `npm run lint` y `npm run lint:md` exitosos; 0 errores o avisos de consola. Revisión visual de `.playwright-mcp/verify-desktop-1280x800.png` contra `references/screenshots/feed.png` y `references/pantallas/feed.dc.html`: colores, tipografía, medidas, íconos y textos coinciden. Revisadas también `verify-mobile-375x812-closed.png`, `verify-mobile-375x812-drawer.png`, `verify-mobile-320x568-closed.png` y `verify-mobile-320x568-drawer.png`.
+- **Desviaciones abiertas (secciones 2 y 6, sin criterio de aceptación propio en las tasks):**
+  - El Drawer no tiene transición de 200 ms: `transitionProperty` calcula `all 0s` y el panel se monta/desmonta con `isOpen &&`.
+  - `Escape` cierra el Drawer pero no devuelve el foco al botón hamburguesa; al pulsar `Tab` el foco sale del diálogo y pasa al contenido del feed (no hay trampa de foco).
+  - Si el viewport pasa a 1280px con el Drawer abierto, el Drawer sigue montado (oculto por CSS) y el `body` mantiene `overflow: hidden`.
+  - `components/layout/sidebar.tsx` es `"use client"` y también renderiza el `<aside>` de escritorio, mientras que la sección 2 dice que el Client Component es solo el contenedor del Drawer.
+- **Líneas LF:** `grep -rlU $'\r' app components` no devuelve archivos de código (solo `app/favicon.ico`, binario). `references/` sin cambios (`git status --short -- references` y `git diff --name-only -- references` vacíos). Sin `any` explícito en `app/` ni `components/`.
+- **Estado:** el spec no está listo para `Implemented` mientras la Task 1 siga en `[ ]`. El `Status` actual (`Implemented`) no coincide con las tasks; lo actualiza un humano.
+
+## 11. Verificación Independiente tras correcciones (spec-verifier, 2026-12-20)
+
+Se corrigieron las desviaciones de la sección 10 y se repitió la verificación sobre la app de producción (`npm run build` + `npm run start -- -p 3100`) con Chrome headless. Evidencia: `.playwright-mcp/verify2-report.json` y capturas `.playwright-mcp/verify2-*.png`.
+
+- **Comandos:** `npm run lint` → exit 0; `npm run build` → exit 0; `npx tsc --noEmit` → exit 0; `npm run lint:all` → exit 0.
+- **Task 1:** ✅ `Nunito` italic. Evidencia: `document.fonts` registra `Nunito italic 200 1000` y `Nunito normal 200 1000`; `Fredoka normal 300 700`; `body` usa `Nunito` y `h1` usa `Fredoka`. `@theme inline`, fondo `#F6ECDF` y scrollbar se mantienen.
+- **Tasks 2–6:** ✅ Sin regresiones. Desktop 1280x800 con `<aside>` de 248×800 y cabecera móvil oculta; 3 publicaciones; 0 errores de consola; sin desborde horizontal a 320, 375 y 1280px; revisión visual de `verify2-desktop-1280x800.png`, `verify2-mobile-375x812-closed.png`, `verify2-mobile-375x812-drawer.png` y `verify2-mobile-320x568-drawer.png` comparable con `references/screenshots/feed.png`.
+- **Sección 2 (frontera cliente/servidor):** ✅ `components/layout/sidebar.tsx` es Server Component; `components/layout/mobile-nav.tsx` es el único Client Component de navegación.
+- **Sección 6 (Drawer):** ✅ Transición de `transform` con `0.2s` en el panel y `opacity 0.2s` en el overlay; `Escape` cierra, devuelve el foco al botón `Abrir menú` y restaura el scroll; `Tab` y `Shift+Tab` mantienen el foco dentro del diálogo (12 pulsaciones comprobadas); al pasar a 1280px con el Drawer abierto, `aria-expanded` pasa a `false` y `body` recupera `overflow: visible`; el overlay y el botón `Cerrar menú` cierran el Drawer; `aria-hidden` e `inert` ocultan el panel cerrado.
+- **Límites:** `references/` sin cambios; sin `\r` en `app/` ni `components/` (solo `app/favicon.ico`, binario); sin `any` explícito; `package.json` sin dependencias nuevas.
+- **Estado:** todas las tasks quedan en `[x]`. El `Status` del spec lo confirma o cambia un humano según el flujo del proyecto.

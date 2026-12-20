@@ -4,6 +4,7 @@ import "./globals.css";
 
 const nunito = Nunito({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-nunito",
 });
 
