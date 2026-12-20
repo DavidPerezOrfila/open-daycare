@@ -1,17 +1,32 @@
 export type {
+  ChildBadge,
+  ChildBadgeTone,
+  ChildProfile,
+  ChildProfilePageData,
+  ChildSummary,
   ClassroomSummary,
   FeedPost,
   HomeFeedPageData,
+  KidsPageData,
   NavIconName,
   NavItem,
+  NavItemId,
+  ParentLink,
+  ParentLinkStatus,
   PostCategory,
   TeacherProfile,
 } from "./types";
 
 export {
+  formatParentStatus,
+  getChildBySlug,
+  getChildProfilePageData,
+  getChildSlugs,
+  getChildSummaries,
   getClassroomSummary,
   getCurrentTeacher,
   getFeedPosts,
   getHomeFeedPageData,
+  getKidsPageData,
   getNavigationItems,
 } from "./mock";
