@@ -205,9 +205,9 @@ Once confirmed, follow these rules during the entire implementation:
 ```text
 ✅ All steps of the plan are implemented.
 
-Next step: verify the spec's acceptance criteria one by one.
-If they all pass, update the spec's state to "Implemented" (or the equivalent
-in your repo's language) and make the final commit before merging this branch.
+Next step: run /spec-verifier on this spec and review its report.
+Only a human changes the spec's Status (for example to "Implemented");
+never change it yourself.
 ```
 
 ---
@@ -222,7 +222,7 @@ in your repo's language) and make the final commit before merging this branch.
   Phase 3  →  git checkout -b spec-01-mvp-arkanoid → git checkout spec-01-mvp-arkanoid
               Shows objective, scope, plan and criteria
   Phase 4  →  Implements step by step with pauses
-              Ends by reminding to verify the acceptance criteria
+              Ends by asking to run /spec-verifier; only a human changes Status
 
 /spec-impl 02-powerups  (state: Draft / Borrador)
 
