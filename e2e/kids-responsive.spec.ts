@@ -58,6 +58,50 @@ for (const viewport of DRAWER_VIEWPORTS) {
 
         await expect(openButton).toHaveAttribute("aria-expanded", "false");
         await expect(panel).toHaveAttribute("aria-hidden", "true");
+        await expect(openButton).toBeFocused();
+      });
+
+      test(`atrapa el foco con Tab y Shift+Tab en ${path}`, async ({
+        page,
+      }) => {
+        await page.goto(path);
+
+        const panel = page.locator('aside[role="dialog"]');
+        const openButton = page.getByRole("button", { name: "Abrir menú" });
+
+        await openButton.click();
+        await expect(panel).toHaveAttribute("aria-hidden", "false");
+
+        const first = panel.getByRole("button", { name: "Cerrar menú" });
+        const last = panel.getByRole("link", { name: "Cerrar sesión" });
+
+        await last.focus();
+        await page.keyboard.press("Tab");
+        await expect(first).toBeFocused();
+
+        await page.keyboard.press("Shift+Tab");
+        await expect(last).toBeFocused();
+      });
+
+      test(`cierra el Drawer al pasar a escritorio en ${path}`, async ({
+        page,
+      }) => {
+        await page.goto(path);
+
+        const openButton = page.locator('button[aria-label="Abrir menú"]');
+
+        await openButton.click();
+        await expect(openButton).toHaveAttribute("aria-expanded", "true");
+        await expect
+          .poll(() => page.evaluate(() => document.body.style.overflow))
+          .toBe("hidden");
+
+        await page.setViewportSize({ width: 1280, height: 800 });
+
+        await expect(openButton).toHaveAttribute("aria-expanded", "false");
+        await expect
+          .poll(() => page.evaluate(() => document.body.style.overflow))
+          .not.toBe("hidden");
       });
     }
   });
@@ -94,6 +138,7 @@ test.describe("Errores de consola", () => {
     });
 
     for (const path of [
+      "/",
       "/kids",
       "/kids/mateo-fernandez",
       "/kids/valentina-soto",
