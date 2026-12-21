@@ -16,7 +16,11 @@ test.describe("Listado /kids", () => {
       page.getByRole("searchbox", { name: "Buscar niño" }),
     ).toHaveAttribute("placeholder", "Buscar niño…");
     await expect(page.getByText("SALA SOLES", { exact: true })).toBeVisible();
-    await expect(page.getByText("8 niños", { exact: true })).toBeVisible();
+    await expect(
+      page
+        .getByText("8 niños", { exact: true })
+        .and(page.locator('span:not([role="status"])')),
+    ).toBeVisible();
 
     const cards = page.locator('main a[href^="/kids/"]');
     await expect(cards).toHaveCount(CHILDREN.length);
@@ -83,6 +87,20 @@ test.describe("Listado /kids", () => {
     await expect(cards).toHaveCount(CHILDREN.length);
   });
 
+  test("anuncia los resultados en una región viva", async ({ page }) => {
+    await page.goto("/kids");
+    const search = page.getByRole("searchbox", { name: "Buscar niño" });
+    const status = page.getByRole("status");
+
+    await expect(status).toHaveText("8 niños");
+
+    await search.fill("xyz");
+    await expect(status).toHaveText("Sin resultados para «xyz»");
+
+    await search.fill("");
+    await expect(status).toHaveText("8 niños");
+  });
+
   test("muestra el mensaje vacío sin ocultar el buscador", async ({ page }) => {
     await page.goto("/kids");
     const search = page.getByRole("searchbox", { name: "Buscar niño" });
@@ -91,7 +109,9 @@ test.describe("Listado /kids", () => {
 
     await expect(page.locator('main a[href^="/kids/"]')).toHaveCount(0);
     await expect(
-      page.getByText("Sin resultados para «xyz»", { exact: true }),
+      page
+        .getByText("Sin resultados para «xyz»", { exact: true })
+        .and(page.locator("p")),
     ).toBeVisible();
     await expect(search).toBeVisible();
     await expect(search).toHaveValue("xyz");
