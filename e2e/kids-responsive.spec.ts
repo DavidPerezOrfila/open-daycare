@@ -138,6 +138,7 @@ test.describe("Errores de consola", () => {
     });
 
     for (const path of [
+      "/",
       "/kids",
       "/kids/mateo-fernandez",
       "/kids/valentina-soto",
