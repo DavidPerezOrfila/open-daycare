@@ -193,23 +193,40 @@ Valores tomados de `references/pantallas/ninos.dc.html` y `references/pantallas/
 
 ## Acceptance criteria
 
-- [ ] `/kids` muestra "GESTIÓN", "Niños", el botón "Agregar niño", el buscador "Buscar niño…", "SALA SOLES", "8 niños" y las 8 tarjetas con nombre, edad, padres, avatar y badge/chevron según la tabla de datos.
-- [ ] Cada tarjeta enlaza a `/kids/[slug]` con el slug kebab-case de la tabla y navega al perfil correspondiente.
-- [ ] El buscador tiene nombre accesible "Buscar niño" y filtra la grilla al escribir, sin acentos ni mayúsculas ("sofia" encuentra a Sofía Méndez).
-- [ ] Con una búsqueda sin coincidencias, la grilla queda vacía y se muestra el mensaje "Sin resultados para «…»".
-- [ ] `/kids` y `/kids/[slug]` muestran el ítem "Niños" activo en el Sidebar (`bg-[#FBE3D8]` y texto `#D9583C`), y "Feed" inactivo.
-- [ ] Los colores, medidas y tipografías coinciden con la sección "Contrato visual".
-- [ ] `/kids/mateo-fernandez` reproduce `references/pantallas/perfil-nino.dc.html`: "Volver a Niños", avatar 84px, "Mateo Fernández", "3 años · Sala Soles", botón "Editar", aviso "Alergias y notas" con su texto, ficha con "12 mar 2022", "Soles" y "feb 2025", botón "Resumen del día" y tarjeta "PADRES VINCULADOS" con Lucía (ACTIVA) y Diego (PENDIENTE) y el enlace "Vincular otro padre".
-- [ ] El enlace "Volver a Niños" navega a `/kids`.
-- [ ] `/kids/sofia-mendez` muestra "Sofía Méndez", "2 años · Sala Soles", "5 ago 2023", "mar 2025", Camila (ACTIVA), y no muestra el bloque de alergias y notas.
-- [ ] Los perfiles de los otros 6 niños cargan con sus datos de la tabla y de la lista de perfiles.
-- [ ] Un perfil con `allergiesNotes: null` no muestra el bloque de alergias y notas.
-- [ ] Valentina Soto (`sin padres vinculados`) muestra "Sin padres vinculados todavía" y el enlace "Vincular otro padre".
-- [ ] Los botones "Agregar niño", "Editar", "Resumen del día" y "Vincular otro padre" son enlaces estáticos (`href="#"`) y no abren pantallas nuevas.
-- [ ] `/kids/slug-inexistente` responde 404 al servir el build de producción (`npm run build` + `npm run start`).
-- [ ] En 320px, 375px y 1280px no hay desborde horizontal y el Drawer hamburguesa sigue funcionando en `/kids` y en un perfil.
-- [ ] `npm run lint:all` termina en 0 problemas y `npm run build` termina con éxito.
-- [ ] La consola del navegador no muestra errores en `/kids`, `/kids/mateo-fernandez` ni `/kids/valentina-soto`.
+- [x] `/kids` muestra "GESTIÓN", "Niños", el botón "Agregar niño", el buscador "Buscar niño…", "SALA SOLES", "8 niños" y las 8 tarjetas con nombre, edad, padres, avatar y badge/chevron según la tabla de datos.
+  - Evidencia: `e2e/kids-list.spec.ts` › "muestra cabecera, buscador, sala y las 8 tarjetas"; captura `.playwright-mcp/runs/20261221-2046/kids-1280x800.png`.
+- [x] Cada tarjeta enlaza a `/kids/[slug]` con el slug kebab-case de la tabla y navega al perfil correspondiente.
+  - Evidencia: `e2e/kids-list.spec.ts` › "cada tarjeta abre su perfil y Volver a Niños regresa al listado"; `e2e/kids-profile.spec.ts` recorre los 8 perfiles.
+- [x] El buscador tiene nombre accesible "Buscar niño" y filtra la grilla al escribir, sin acentos ni mayúsculas ("sofia" encuentra a Sofía Méndez).
+  - Evidencia: `e2e/kids-list.spec.ts` › "el buscador filtra por nombre sin acentos ni mayúsculas".
+- [x] Con una búsqueda sin coincidencias, la grilla queda vacía y se muestra el mensaje "Sin resultados para «…»".
+  - Evidencia: `e2e/kids-list.spec.ts` › "muestra el mensaje vacío sin ocultar el buscador".
+- [x] `/kids` y `/kids/[slug]` muestran el ítem "Niños" activo en el Sidebar (`bg-[#FBE3D8]` y texto `#D9583C`), y "Feed" inactivo.
+  - Evidencia: `e2e/kids-list.spec.ts` › "marca Niños activo y Feed inactivo en /kids y en un perfil"; capturas `kids-1280x800.png` y `mateo-1280x800.png`.
+- [x] Los colores, medidas y tipografías coinciden con la sección "Contrato visual".
+  - Evidencia: `e2e/kids-list.spec.ts` › "aplica colores, bordes y tipografía del contrato visual"; revisión visual de `kids-1280x800.png` y `mateo-1280x800.png` contra `references/pantallas/ninos.dc.html` y `references/pantallas/perfil-nino.dc.html`.
+- [x] `/kids/mateo-fernandez` reproduce `references/pantallas/perfil-nino.dc.html`: "Volver a Niños", avatar 84px, "Mateo Fernández", "3 años · Sala Soles", botón "Editar", aviso "Alergias y notas" con su texto, ficha con "12 mar 2022", "Soles" y "feb 2025", botón "Resumen del día" y tarjeta "PADRES VINCULADOS" con Lucía (ACTIVA) y Diego (PENDIENTE) y el enlace "Vincular otro padre".
+  - Evidencia: `e2e/kids-profile.spec.ts` › "cabecera, aviso de alergias y pills de padres de Mateo"; `verify-report.json` de la ejecución `20261221-2046`; captura `mateo-1280x800.png`.
+- [x] El enlace "Volver a Niños" navega a `/kids`.
+  - Evidencia: `e2e/kids-list.spec.ts` › "cada tarjeta abre su perfil y Volver a Niños regresa al listado"; `href="/kids"` en `verify-report.json`.
+- [x] `/kids/sofia-mendez` muestra "Sofía Méndez", "2 años · Sala Soles", "5 ago 2023", "mar 2025", Camila (ACTIVA), y no muestra el bloque de alergias y notas.
+  - Evidencia: `e2e/kids-profile.spec.ts` (perfil de Sofía); `verify-report.json` y captura `sofia-1280x800.png`.
+- [x] Los perfiles de los otros 6 niños cargan con sus datos de la tabla y de la lista de perfiles.
+  - Evidencia: `e2e/kids-profile.spec.ts` › "muestra sus datos completos" (los 8 niños); `e2e/data-consistency.spec.ts`.
+- [x] Un perfil con `allergiesNotes: null` no muestra el bloque de alergias y notas.
+  - Evidencia: `e2e/kids-profile.spec.ts`; `verify-report.json` confirma `hasAllergyBlock: false` en Sofía y Valentina.
+- [x] Valentina Soto (`sin padres vinculados`) muestra "Sin padres vinculados todavía" y el enlace "Vincular otro padre".
+  - Evidencia: `e2e/kids-profile.spec.ts` (perfil de Valentina); `verify-report.json` y captura `valentina-1280x800.png`.
+- [x] Los botones "Agregar niño", "Editar", "Resumen del día" y "Vincular otro padre" son enlaces estáticos (`href="#"`) y no abren pantallas nuevas.
+  - Evidencia: `e2e/kids-list.spec.ts` › "Agregar niño es un enlace estático que no cambia de página"; `e2e/kids-profile.spec.ts` › "los enlaces estáticos del perfil no cambian de pantalla"; `hrefs` en `verify-report.json`.
+- [x] `/kids/slug-inexistente` responde 404 al servir el build de producción (`npm run build` + `npm run start`).
+  - Evidencia: `e2e/kids-routing.spec.ts` › "responde 404 en el build de producción"; `status404: 404` en `verify-report.json`.
+- [x] En 320px, 375px y 1280px no hay desborde horizontal y el Drawer hamburguesa sigue funcionando en `/kids` y en un perfil.
+  - Evidencia: `e2e/kids-responsive.spec.ts`; `verify-report.json` sin desborde en 1280x800, 375x812 y 320x568; capturas `kids-*.png` y `mateo-*.png`.
+- [x] `npm run lint:all` termina en 0 problemas y `npm run build` termina con éxito.
+  - Evidencia: `npm run lint:all` → exit 0; `npm run build` → exit 0 (`.playwright-mcp/runs/20261221-2046/MANIFEST.md`).
+- [x] La consola del navegador no muestra errores en `/kids`, `/kids/mateo-fernandez` ni `/kids/valentina-soto`.
+  - Evidencia: `e2e/kids-responsive.spec.ts` › "no hay errores en /kids ni en los perfiles"; `consoleErrors: []` en `verify-report.json`.
 
 ## Decisions
 
