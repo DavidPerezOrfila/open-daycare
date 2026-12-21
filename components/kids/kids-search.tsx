@@ -48,6 +48,12 @@ export function KidsSearch({ children, classroomName }: KidsSearchProps) {
         <span className="h-px flex-1 bg-[#E7DAC8]" />
       </div>
 
+      <span role="status" aria-live="polite" className="sr-only">
+        {filtered.length > 0
+          ? countLabel
+          : `Sin resultados para «${query.trim()}»`}
+      </span>
+
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {filtered.map((child) => (

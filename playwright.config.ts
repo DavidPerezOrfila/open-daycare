@@ -22,7 +22,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run start -- -p ${PORT}`,
+    command: process.env.CI
+      ? `npm run start -- -p ${PORT}`
+      : `npm run build && npm run start -- -p ${PORT}`,
     url: `${baseURL}/kids`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
