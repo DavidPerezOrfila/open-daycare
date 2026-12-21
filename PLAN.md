@@ -193,3 +193,229 @@ Solo el humano marca `[x]` en esta lista.
 - [ ] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan con 0.
 
 **Límites:** no se toca `references/`. No se rediseña el feed ni se añaden rutas, datos o dependencias nuevas.
+
+<!-- markdownlint-disable MD025 -->
+
+# PLAN — Auditoría de código (2026-12-21)
+
+- **Fecha:** 2026-12-21
+- **Origen:** auditoría `ponytail-audit` del repositorio completo.
+- **Estado:** Borrador
+
+## Reglas del plan de auditoría
+
+- Hay un slice por cada recomendación de la auditoría: ocho slices.
+- Cada slice se implementa, se revisa y se mergea por separado. Orden recomendado: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8.
+- Gate obligatorio al terminar cada slice: `npm run lint:all`, `npx tsc --noEmit` y, si toca código de la app, `npm run build`; si toca pruebas o configuración de Playwright, `npm run test:e2e`.
+- Solo un humano marca un slice como terminado.
+- Ningún slice modifica `references/` ni cambia specs de producto.
+- Las fixtures de `e2e/fixtures.ts` se conservan como oráculo independiente. No se reemplazan por datos importados del mock.
+
+## Seguimiento de la auditoría
+
+Solo el humano marca `[x]` en esta lista.
+
+- [ ] Slice 1 — Fijar la versión de Playwright MCP
+- [ ] Slice 2 — Cubrir foco, trampa de foco y resize del Drawer
+- [ ] Slice 3 — Añadir cobertura e2e del home feed
+- [ ] Slice 4 — Proteger las fixtures independientes contra deriva
+- [ ] Slice 5 — Usar los colores de avatar del perfil del profesor
+- [ ] Slice 6 — Anunciar los resultados de búsqueda
+- [ ] Slice 7 — Evitar el doble build en CI
+- [ ] Slice 8 — Eliminar el export muerto
+
+## Slice 1 — Fijar la versión de Playwright MCP
+
+**Problema:** `opencode.json` ejecuta `@playwright/mcp@latest`; cada sesión puede bajar y ejecutar una versión distinta sin revisión.
+
+**Objetivo:** fijar una versión exacta y actualizarla solo de forma deliberada.
+
+**Archivos:**
+
+- `opencode.json`
+
+**Tareas:**
+
+1. Reemplazar `@playwright/mcp@latest` por `@playwright/mcp@0.0.88`, versión consultada en npm el 2026-12-21.
+2. No añadir la dependencia a `package.json` ni cambiar `skills-lock.json`.
+
+**Criterios de aceptación:**
+
+- [ ] `grep -n "@latest" opencode.json` no devuelve nada.
+- [ ] Un parseo JSON confirma que el comando contiene `@playwright/mcp@0.0.88`.
+- [ ] `npm run lint:all` termina en 0.
+
+**Límites:** no se instala ni se ejecuta una versión nueva durante este slice.
+
+## Slice 2 — Cubrir foco, trampa de foco y resize del Drawer
+
+**Problema:** `MobileNav` devuelve el foco, lo atrapa y se cierra al pasar a escritorio, pero `e2e/kids-responsive.spec.ts` solo comprueba `aria-expanded` y `aria-hidden`.
+
+**Objetivo:** dejar una prueba de regresión para el comportamiento de teclado y scroll que ya existe.
+
+**Archivos:**
+
+- `e2e/kids-responsive.spec.ts`
+
+**Tareas:**
+
+1. En la prueba de cierre con `Escape`, comprobar que `Abrir menú` recibe el foco.
+2. Abrir el Drawer y comprobar que `Tab` desde el último enlace vuelve al primer elemento focusable; comprobar también `Shift+Tab` desde el primero.
+3. Abrir el Drawer, cambiar el viewport a 1280px y comprobar `aria-expanded="false"` y que `document.body.style.overflow` deja de ser `hidden`.
+
+**Criterios de aceptación:**
+
+- [ ] Las pruebas pasan en `/kids` y en un perfil.
+- [ ] Eliminar `menuButtonRef.current?.focus()` hace fallar la prueba de `Escape`.
+- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+
+**Límites:** no se cambia `components/layout/mobile-nav.tsx` salvo que una prueba exponga un bug real.
+
+## Slice 3 — Añadir cobertura e2e del home feed
+
+**Problema:** `e2e/` no cubre `/`; el feed principal solo está protegido por el build y por comprobaciones manuales.
+
+**Objetivo:** detectar regresiones visibles del feed en CI.
+
+**Archivos:**
+
+- `e2e/home-feed.spec.ts` (nuevo)
+- `e2e/kids-responsive.spec.ts`
+
+**Tareas:**
+
+1. Crear un smoke test de `/` que compruebe `Buenas, Caro`, las tres publicaciones y las etiquetas `LOGRO`, `ACTIVIDAD`, `ANUNCIO`.
+2. Comprobar el enlace `Compartí un momento…` y que `Feed` es el enlace activo.
+3. Añadir `/` al bucle de errores de consola de `e2e/kids-responsive.spec.ts`.
+
+**Criterios de aceptación:**
+
+- [ ] El nuevo spec falla si desaparece una publicación o cambia una categoría.
+- [ ] `/` queda incluido en la comprobación de errores de consola.
+- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+
+**Límites:** no se añaden datos, rutas ni interacciones nuevas al feed.
+
+## Slice 4 — Proteger las fixtures independientes contra deriva
+
+**Problema:** `e2e/fixtures.ts` y `MOCK_CHILDREN` son copias que deben cambiar juntas. Borrar las fixtures debilitaría el oráculo de los tests.
+
+**Objetivo:** conservar fixtures independientes y hacer que cualquier niño nuevo o slug distinto falle en CI hasta actualizar la fixture.
+
+**Archivos:**
+
+- `e2e/data-consistency.spec.ts` (nuevo)
+- `e2e/fixtures.ts`
+- `app/_data/mock.ts`
+
+**Tareas:**
+
+1. Importar `getChildSummaries` desde `../app/_data/mock` y `CHILDREN` desde `./fixtures`.
+2. Añadir un test que compare cantidad de niños y la lista de slugs en el mismo orden.
+3. No reemplazar las fixtures existentes por datos mock ni importar `e2e/` desde código de producción.
+
+**Criterios de aceptación:**
+
+- [ ] El test pasa con los ocho niños actuales.
+- [ ] Añadir un niño solo a `MOCK_CHILDREN` hace fallar el test.
+- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+
+**Límites:** no se elimina la duplicación intencional de datos esperados.
+
+## Slice 5 — Usar los colores de avatar del perfil del profesor
+
+**Problema:** `SidebarContent` y `QuickComposer` hardcodean `#F2937A` y blanco, mientras `TeacherProfile.avatarBg` y `avatarText` no se usan.
+
+**Objetivo:** que el avatar del profesor salga de la misma fuente de datos que el resto de avatares.
+
+**Archivos:**
+
+- `components/layout/sidebar-content.tsx`
+- `components/feed/quick-composer.tsx`
+- `components/ui/avatar.tsx`
+
+**Tareas:**
+
+1. Pasar `style={{ backgroundColor: teacher.avatarBg, color: teacher.avatarText }}` a los dos `Avatar`, siguiendo el patrón de `KidCard` y `ChildHeader`.
+2. Eliminar `bgClassName` y `textClassName` de `Avatar` y de su plantilla de clases.
+3. Buscar en todo el repositorio que no queden usos de esas props.
+
+**Criterios de aceptación:**
+
+- [ ] `grep -R "bgClassName\|textClassName" components app` no devuelve nada.
+- [ ] Los avatares del sidebar y del composer usan `teacher.avatarBg`/`avatarText`.
+- [ ] `npm run lint:all`, `npx tsc --noEmit`, `npm run build` y `npm run test:e2e` terminan en 0.
+
+**Límites:** no se cambian los colores del mock ni el diseño visual.
+
+## Slice 6 — Anunciar los resultados de búsqueda
+
+**Problema:** el contador y el mensaje `Sin resultados para «…»` cambian sin región viva; un lector de pantalla no recibe feedback.
+
+**Objetivo:** anunciar el resultado de filtrar sin leer toda la grilla en cada tecla.
+
+**Archivos:**
+
+- `components/kids/kids-search.tsx`
+- `e2e/kids-list.spec.ts`
+
+**Tareas:**
+
+1. Añadir un elemento `role="status"` y `aria-live="polite"` visualmente oculto que anuncie `countLabel` o el mensaje de resultado vacío.
+2. Mantener el contador y el mensaje visibles actuales sin cambios de texto.
+3. Añadir una prueba que compruebe el texto del `status` tras buscar `xyz` y tras borrar la búsqueda.
+
+**Criterios de aceptación:**
+
+- [ ] El elemento `status` anuncia `0 niños` o el mensaje vacío cuando no hay coincidencias.
+- [ ] La grilla no se incluye dentro de la región viva.
+- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+
+**Límites:** no se cambia la lógica de filtrado ni el diseño.
+
+## Slice 7 — Evitar el doble build en CI
+
+**Problema:** `.github/workflows/ci.yml` ejecuta `npm run build` y después `playwright.config.ts` vuelve a ejecutar `npm run build` en `webServer`.
+
+**Objetivo:** conservar el build local automático y reutilizar el build ya hecho en CI.
+
+**Archivos:**
+
+- `playwright.config.ts`
+
+**Tareas:**
+
+1. Elegir el comando de `webServer` según `process.env.CI`: en CI, `npm run start -- -p 3100`; en local, `npm run build && npm run start -- -p 3100`.
+2. Mantener el paso `Build` del workflow como responsable del build en CI.
+
+**Criterios de aceptación:**
+
+- [ ] Con `CI` definido, el comando de Playwright no contiene `npm run build`.
+- [ ] Sin `CI`, el comando local sigue compilando antes de servir.
+- [ ] `npm run build && CI=1 npm run test:e2e` termina en 0.
+
+**Límites:** no se cambia el workflow ni el puerto 3100.
+
+## Slice 8 — Eliminar el export muerto
+
+**Problema:** `formatParentStatus` se re-exporta desde `app/_data/index.ts`, pero solo `mock.ts` lo usa.
+
+**Objetivo:** quitar superficie pública sin uso.
+
+**Archivos:**
+
+- `app/_data/index.ts`
+- `app/_data/mock.ts`
+
+**Tareas:**
+
+1. Retirar `formatParentStatus` de la lista de exports de `app/_data/index.ts`.
+2. Retirar `export { formatParentStatus }` del final de `mock.ts`; dejar la función local.
+3. Confirmar que ningún test, spec o componente importa ese símbolo.
+
+**Criterios de aceptación:**
+
+- [ ] `grep -R "formatParentStatus" app components e2e` solo encuentra la definición y el uso local en `mock.ts`.
+- [ ] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+
+**Límites:** no se tocan los selectores que `SPEC-kids.md` exige exportar.
