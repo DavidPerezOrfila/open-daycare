@@ -407,5 +407,3 @@ export function getChildProfilePageData(
     child,
   };
 }
-
-export { formatParentStatus };
