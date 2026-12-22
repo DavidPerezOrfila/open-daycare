@@ -18,7 +18,6 @@ export type {
 } from "./types";
 
 export {
-  formatParentStatus,
   getChildBySlug,
   getChildProfilePageData,
   getChildSlugs,
