@@ -17,11 +17,11 @@
 
 Solo el humano marca `[x]` en esta lista.
 
-- [ ] Slice 1 — Separar estado del spec y verificación
-- [ ] Slice 2 — Quitar al juez la escritura libre de criterios
-- [ ] Slice 3 — Añadir checks de límites y permisos de lectura de git
-- [ ] Slice 4 — Evidencia reproducible y baseline visual
-- [ ] Slice 5 — Resolver las desviaciones abiertas del home feed
+- [x] Slice 1 — Separar estado del spec y verificación
+- [x] Slice 2 — Quitar al juez la escritura libre de criterios
+- [x] Slice 3 — Añadir checks de límites y permisos de lectura de git
+- [x] Slice 4 — Evidencia reproducible y baseline visual
+- [x] Slice 5 — Resolver las desviaciones abiertas del home feed
 
 ## Slice 1 — Separar estado del spec y verificación
 
@@ -47,11 +47,11 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] `grep -R "update the spec's state to" .claude/skills/spec-impl .agents/skills/spec-impl` no devuelve nada.
-- [ ] El prompt de `spec-verifier` prohíbe explícitamente cambiar `Status`.
-- [ ] `AGENTS.md` describe la aprobación humana después del informe del verificador.
-- [ ] No existe ningún spec con `Status: Implemented` que tenga tasks en `[ ]`.
-- [ ] `npm run lint:all` termina con 0 problemas.
+- [x] `grep -R "update the spec's state to" .claude/skills/spec-impl .agents/skills/spec-impl` no devuelve nada.
+- [x] El prompt de `spec-verifier` prohíbe explícitamente cambiar `Status`.
+- [x] `AGENTS.md` describe la aprobación humana después del informe del verificador.
+- [x] No existe ningún spec con `Status: Implemented` que tenga tasks en `[ ]`.
+- [x] `npm run lint:all` termina con 0 problemas.
 
 **Límites:** el slice no cambia el alcance del home feed ni la redacción de sus tasks; no toca código de la app.
 
@@ -77,11 +77,11 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] El prompt de `spec-verifier` indica que solo puede cambiar el estado de los checkboxes y añadir líneas de evidencia.
-- [ ] El prompt exige mostrar `git diff -- specs/` en el informe final.
-- [ ] El comando `/spec-verifier` pide revisar ese diff.
-- [ ] Una prueba manual con un check ambiguo deja el texto original y una propuesta en el informe, sin editar el criterio.
-- [ ] `npm run lint:all` termina con 0 problemas.
+- [x] El prompt de `spec-verifier` indica que solo puede cambiar el estado de los checkboxes y añadir líneas de evidencia.
+- [x] El prompt exige mostrar `git diff -- specs/` en el informe final.
+- [x] El comando `/spec-verifier` pide revisar ese diff.
+- [x] Una prueba manual con un check ambiguo deja el texto original y una propuesta en el informe, sin editar el criterio.
+- [x] `npm run lint:all` termina con 0 problemas.
 
 **Límites:** el verificador conserva la capacidad de marcar `[ ]` cuando un check falla. No se le quita la escritura de checkboxes ni de líneas de evidencia.
 
@@ -109,11 +109,11 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] El bloque de permisos de `spec-verifier` incluye `shell git status *`, `shell git diff *` y `shell git log *`, y no incluye escritura de git.
-- [ ] El prompt del verificador contiene los cuatro checks de límites y la sección "Límites comprobados" en el informe.
-- [ ] En este repo, `git status --short -- references` y `git diff --name-only -- references` devuelven salida vacía.
-- [ ] `grep -rlU $'\r' app components` devuelve salida vacía.
-- [ ] `npm run lint:all` termina con 0 problemas.
+- [x] El bloque de permisos de `spec-verifier` incluye `shell git status *`, `shell git diff *` y `shell git log *`, y no incluye escritura de git.
+- [x] El prompt del verificador contiene los cuatro checks de límites y la sección "Límites comprobados" en el informe.
+- [x] En este repo, `git status --short -- references` y `git diff --name-only -- references` devuelven salida vacía.
+- [x] `grep -rlU $'\r' app components` devuelve salida vacía.
+- [x] `npm run lint:all` termina con 0 problemas.
 
 **Límites:** el verificador no puede hacer commits, merges ni cambios de rama. Los checks de límites no sustituyen a los criterios de aceptación del spec.
 
@@ -144,13 +144,13 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] `opencode.json` fija una versión exacta de `@playwright/mcp`; `grep -n "@latest" opencode.json` no devuelve nada.
-- [ ] Existe una plantilla de `MANIFEST.md` en `spec-verifier` y cada ejecución crea `.playwright-mcp/runs/<id>/MANIFEST.md`.
-- [ ] `git check-ignore` marca como ignoradas las capturas y los logs de `runs/`, y no marca como ignorados los `MANIFEST.md`.
-- [ ] No quedan artefactos viejos sueltos en la raíz de `.playwright-mcp/`.
-- [ ] Hay baseline aprobada por un humano en `.playwright-mcp/baselines/home-feed/` para los tres estados indicados.
-- [ ] La sección de verificación de `specs/SPEC-home-feed.md` cita el SHA, la carpeta de ejecución y los códigos de salida.
-- [ ] `npm run lint:all` termina con 0 problemas.
+- [x] `opencode.json` fija una versión exacta de `@playwright/mcp`; `grep -n "@latest" opencode.json` no devuelve nada.
+- [x] Existe una plantilla de `MANIFEST.md` en `spec-verifier` y cada ejecución crea `.playwright-mcp/runs/<id>/MANIFEST.md`.
+- [x] `git check-ignore` marca como ignoradas las capturas y los logs de `runs/`, y no marca como ignorados los `MANIFEST.md`.
+- [x] No quedan artefactos viejos sueltos en la raíz de `.playwright-mcp/`.
+- [x] Hay baseline aprobada por un humano en `.playwright-mcp/baselines/home-feed/` para los tres estados indicados.
+- [x] La sección de verificación de `specs/SPEC-home-feed.md` cita el SHA, la carpeta de ejecución y los códigos de salida.
+- [x] `npm run lint:all` termina con 0 problemas.
 
 **Límites:** no se toca `references/`. No se añaden dependencias a `package.json` sin aprobación humana. Las capturas de ejecuciones no se versionan; solo los manifiestos y las baselines aprobadas.
 
@@ -183,14 +183,14 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] Hay una decisión humana registrada para `Nunito italic 400` (cargar el estilo o quitar el requisito).
-- [ ] Si se carga el estilo: `document.fonts` incluye `Nunito` con estilo `italic` y peso 400.
-- [ ] El código y el spec coinciden en qué parte es Client Component, aplicada con la opción aprobada.
-- [ ] El Drawer se abre y se cierra con una transición de 200 ms.
-- [ ] `Escape` cierra el Drawer y devuelve el foco al botón hamburguesa. El foco no sale del diálogo mientras está abierto.
-- [ ] Si el viewport pasa a escritorio con el Drawer abierto, el Drawer se cierra y el body recupera el scroll.
-- [ ] `/spec-verifier` reporta todas las tasks en `[x]`, sin checks fallidos, y solo entonces el humano cambia `Status` a `Implemented`.
-- [ ] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan con 0.
+- [x] Hay una decisión humana registrada para `Nunito italic 400` (cargar el estilo o quitar el requisito).
+- [x] Si se carga el estilo: `document.fonts` incluye `Nunito` con estilo `italic` y peso 400.
+- [x] El código y el spec coinciden en qué parte es Client Component, aplicada con la opción aprobada.
+- [x] El Drawer se abre y se cierra con una transición de 200 ms.
+- [x] `Escape` cierra el Drawer y devuelve el foco al botón hamburguesa. El foco no sale del diálogo mientras está abierto.
+- [x] Si el viewport pasa a escritorio con el Drawer abierto, el Drawer se cierra y el body recupera el scroll.
+- [x] `/spec-verifier` reporta todas las tasks en `[x]`, sin checks fallidos, y solo entonces el humano cambia `Status` a `Implemented`.
+- [x] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan con 0.
 
 **Límites:** no se toca `references/`. No se rediseña el feed ni se añaden rutas, datos o dependencias nuevas.
 
@@ -215,14 +215,14 @@ Solo el humano marca `[x]` en esta lista.
 
 Solo el humano marca `[x]` en esta lista.
 
-- [ ] Slice 1 — Fijar la versión de Playwright MCP
-- [ ] Slice 2 — Cubrir foco, trampa de foco y resize del Drawer
-- [ ] Slice 3 — Añadir cobertura e2e del home feed
-- [ ] Slice 4 — Proteger las fixtures independientes contra deriva
-- [ ] Slice 5 — Usar los colores de avatar del perfil del profesor
-- [ ] Slice 6 — Anunciar los resultados de búsqueda
-- [ ] Slice 7 — Evitar el doble build en CI
-- [ ] Slice 8 — Eliminar el export muerto
+- [x] Slice 1 — Fijar la versión de Playwright MCP
+- [x] Slice 2 — Cubrir foco, trampa de foco y resize del Drawer
+- [x] Slice 3 — Añadir cobertura e2e del home feed
+- [x] Slice 4 — Proteger las fixtures independientes contra deriva
+- [x] Slice 5 — Usar los colores de avatar del perfil del profesor
+- [x] Slice 6 — Anunciar los resultados de búsqueda
+- [x] Slice 7 — Evitar el doble build en CI
+- [x] Slice 8 — Eliminar el export muerto
 
 ## Slice 1 — Fijar la versión de Playwright MCP
 
@@ -241,9 +241,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] `grep -n "@latest" opencode.json` no devuelve nada.
-- [ ] Un parseo JSON confirma que el comando contiene `@playwright/mcp@0.0.88`.
-- [ ] `npm run lint:all` termina en 0.
+- [x] `grep -n "@latest" opencode.json` no devuelve nada.
+- [x] Un parseo JSON confirma que el comando contiene `@playwright/mcp@0.0.88`.
+- [x] `npm run lint:all` termina en 0.
 
 **Límites:** no se instala ni se ejecuta una versión nueva durante este slice.
 
@@ -265,9 +265,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] Las pruebas pasan en `/kids` y en un perfil.
-- [ ] Eliminar `menuButtonRef.current?.focus()` hace fallar la prueba de `Escape`.
-- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+- [x] Las pruebas pasan en `/kids` y en un perfil.
+- [x] Eliminar `menuButtonRef.current?.focus()` hace fallar la prueba de `Escape`.
+- [x] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
 
 **Límites:** no se cambia `components/layout/mobile-nav.tsx` salvo que una prueba exponga un bug real.
 
@@ -290,9 +290,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] El nuevo spec falla si desaparece una publicación o cambia una categoría.
-- [ ] `/` queda incluido en la comprobación de errores de consola.
-- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+- [x] El nuevo spec falla si desaparece una publicación o cambia una categoría.
+- [x] `/` queda incluido en la comprobación de errores de consola.
+- [x] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
 
 **Límites:** no se añaden datos, rutas ni interacciones nuevas al feed.
 
@@ -316,9 +316,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] El test pasa con los ocho niños actuales.
-- [ ] Añadir un niño solo a `MOCK_CHILDREN` hace fallar el test.
-- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+- [x] El test pasa con los ocho niños actuales.
+- [x] Añadir un niño solo a `MOCK_CHILDREN` hace fallar el test.
+- [x] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
 
 **Límites:** no se elimina la duplicación intencional de datos esperados.
 
@@ -342,9 +342,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] `grep -R "bgClassName\|textClassName" components app` no devuelve nada.
-- [ ] Los avatares del sidebar y del composer usan `teacher.avatarBg`/`avatarText`.
-- [ ] `npm run lint:all`, `npx tsc --noEmit`, `npm run build` y `npm run test:e2e` terminan en 0.
+- [x] `grep -R "bgClassName\|textClassName" components app` no devuelve nada.
+- [x] Los avatares del sidebar y del composer usan `teacher.avatarBg`/`avatarText`.
+- [x] `npm run lint:all`, `npx tsc --noEmit`, `npm run build` y `npm run test:e2e` terminan en 0.
 
 **Límites:** no se cambian los colores del mock ni el diseño visual.
 
@@ -367,9 +367,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] El elemento `status` anuncia `0 niños` o el mensaje vacío cuando no hay coincidencias.
-- [ ] La grilla no se incluye dentro de la región viva.
-- [ ] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+- [x] El elemento `status` anuncia `0 niños` o el mensaje vacío cuando no hay coincidencias.
+- [x] La grilla no se incluye dentro de la región viva.
+- [x] `npm run test:e2e`, `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
 
 **Límites:** no se cambia la lógica de filtrado ni el diseño.
 
@@ -390,9 +390,9 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] Con `CI` definido, el comando de Playwright no contiene `npm run build`.
-- [ ] Sin `CI`, el comando local sigue compilando antes de servir.
-- [ ] `npm run build && CI=1 npm run test:e2e` termina en 0.
+- [x] Con `CI` definido, el comando de Playwright no contiene `npm run build`.
+- [x] Sin `CI`, el comando local sigue compilando antes de servir.
+- [x] `npm run build && CI=1 npm run test:e2e` termina en 0.
 
 **Límites:** no se cambia el workflow ni el puerto 3100.
 
@@ -415,7 +415,7 @@ Solo el humano marca `[x]` en esta lista.
 
 **Criterios de aceptación:**
 
-- [ ] `grep -R "formatParentStatus" app components e2e` solo encuentra la definición y el uso local en `mock.ts`.
-- [ ] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
+- [x] `grep -R "formatParentStatus" app components e2e` solo encuentra la definición y el uso local en `mock.ts`.
+- [x] `npm run lint:all`, `npx tsc --noEmit` y `npm run build` terminan en 0.
 
 **Límites:** no se tocan los selectores que `SPEC-kids.md` exige exportar.

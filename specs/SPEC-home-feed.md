@@ -237,3 +237,16 @@ Se corrigieron las desviaciones de la sección 10 y se repitió la verificación
 - **Sección 6 (Drawer):** ✅ Transición de `transform` con `0.2s` en el panel y `opacity 0.2s` en el overlay; `Escape` cierra, devuelve el foco al botón `Abrir menú` y restaura el scroll; `Tab` y `Shift+Tab` mantienen el foco dentro del diálogo (12 pulsaciones comprobadas); al pasar a 1280px con el Drawer abierto, `aria-expanded` pasa a `false` y `body` recupera `overflow: visible`; el overlay y el botón `Cerrar menú` cierran el Drawer; `aria-hidden` e `inert` ocultan el panel cerrado.
 - **Límites:** `references/` sin cambios; sin `\r` en `app/` ni `components/` (solo `app/favicon.ico`, binario); sin `any` explícito; `package.json` sin dependencias nuevas.
 - **Estado:** todas las tasks quedan en `[x]`. El `Status` del spec lo confirma o cambia un humano según el flujo del proyecto.
+
+## 12. Verificación Independiente (spec-verifier, 2026-12-21)
+
+Verificación sobre el commit `f3d4d08`, con el build de producción servido en `http://localhost:3100`. Ejecución registrada en `.playwright-mcp/runs/20261221-2004/MANIFEST.md`.
+
+- **Comandos:** `npm run lint:all` → exit 0; `npx tsc --noEmit` → exit 0; `npm run build` → exit 0; `npm run test:e2e` → exit 0 (49 pruebas).
+- **Evidencia visual:** capturas de la ejecución en `.playwright-mcp/runs/20261221-2004/` (`desktop-1280x800.png`, `mobile-375x812-drawer-closed.png`, `mobile-375x812-drawer-open.png`), comparadas con la baseline `.playwright-mcp/baselines/home-feed/` y `references/screenshots/feed.png`; 0 errores de consola y sin desborde horizontal en 1280x800.
+- **Task 1:** ✅ `Nunito italic 200 1000` y `Nunito normal 200 1000` presentes en `document.fonts`, junto con `Fredoka normal 300 700`.
+- **Tasks 2–6:** ✅ Sin regresiones; el Drawer mantiene transición de `0.2s`, cierre con `Escape` devolviendo el foco a `Abrir menú`, scroll restaurado y cierre al pasar a escritorio.
+- **Sección 2 (frontera cliente/servidor):** ✅ `components/layout/sidebar.tsx` es Server Component; `components/layout/mobile-nav.tsx` es el único Client Component de navegación.
+- **Sección 6 (Drawer):** ✅ `transitionDuration` de `0.2s`; `body` con `overflow: hidden` abierto y `visible` cerrado; `Escape` devuelve el foco a `Abrir menú`; al pasar a 1280x800 con el Drawer abierto, `aria-expanded` pasa a `false` y el body recupera el scroll.
+- **Límites:** `references/` sin cambios (`git status --short -- references` y `git diff --name-only -- references` vacíos); sin `\r` en `app/` ni `components/`; sin `any` explícito; `package.json` sin dependencias nuevas.
+- **Estado:** todas las tasks quedan en `[x]`. Solo un humano actualiza `Status`; el spec no tiene checks pendientes.

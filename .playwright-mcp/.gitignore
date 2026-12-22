@@ -1,0 +1,12 @@
+# Ignorar todo por defecto
+*
+# Permitir el propio .gitignore
+!.gitignore
+# Permitir los MANIFEST.md de cada ejecución
+!runs/
+!runs/**/
+!runs/**/MANIFEST.md
+# Permitir las baselines visuales aprobadas
+!baselines/
+!baselines/**/
+!baselines/**/*

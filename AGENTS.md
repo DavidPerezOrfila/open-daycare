@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 `open-daycare`: app de guardería con Next.js 16 (App Router), React 19, Tailwind 4 (Turbopack) y TypeScript.
 
 - Rutas en `app/`; datos mock tipados en `app/_data/`; componentes en `components/{layout,feed,ui}/`.
-- Especificaciones en `specs/`. Flujo: `/spec` para escribirla, aprobarla cambiando `Status` a `Approved`, `/spec-impl` para implementarla.
+- Especificaciones en `specs/`. Flujo completo: `/spec` → aprobación humana (`Status: Approved`) → `/spec-impl` → `/spec-verifier` → aceptación humana (`Status: Implemented`). Solo un humano cambia `Status`; los cambios del verificador en `specs/` (checkboxes y líneas de evidencia) se revisan antes del merge.
 - `references/` son mockups de diseño: no se tocan ni se lintean. La UI va en español.
 - Plan de arreglos del bucle de verificación en [PLAN.md](PLAN.md): slices, orden recomendado y criterios de aceptación.
 - `next.config.ts` activa `cacheComponents`, `partialPrefetching` y `experimental.agentFeedback`. Antes de escribir código con `fetch`, `params` o caché, leer la guía en `node_modules/next/dist/docs/`.
@@ -29,13 +29,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | `npm run lint` | ESLint (ignora `references/`). Debe quedar en 0 problemas. |
 | `npm run lint:md` | markdownlint-cli2 sobre todos los `.md`. |
 | `npm run lint:all` | ESLint + markdownlint. Gate obligatorio al terminar la implementación. |
-| `npm run test:e2e` | Pruebas e2e con Playwright (`e2e/`). Compila y sirve el build de producción en el puerto 3100. |
+| `npm run test:e2e` | Pruebas e2e con Playwright (`e2e/`). En local compila y sirve el build de producción en el puerto 3100; en CI reutiliza el build previo. |
 
 Las pruebas e2e usan Playwright. Si faltan los navegadores, ejecuta `npx playwright install chromium` una vez. Los artefactos de las pruebas se guardan en `.playwright-mcp/test-results/`. Los linters se ejecutan al final, nunca por edición.
 
 ## Herramientas
 
-- Playwright: capturas y artefactos siempre en `.playwright-mcp/`.
+- Playwright: capturas, logs y evidencias siempre dentro de `.playwright-mcp/runs/<YYYYMMDD-HHMM>/`, con un `MANIFEST.md` por ejecución. No se escriben capturas sueltas en la raíz de `.playwright-mcp/`.
+- Baseline visual: `.playwright-mcp/baselines/home-feed/` (desktop 1280x800, mobile 375x812 con Drawer cerrado y mobile 375x812 con Drawer abierto).
+- Playwright MCP: versión exacta en `opencode.json` (`@playwright/mcp@0.0.88`, que depende de `playwright@1.67.0-alpha-2026-12-17`). Para instalar el navegador que corresponde a esa versión: `npx -y playwright@1.67.0-alpha-2026-12-17 install chromium`.
 - Context7 para documentación de librerías: `npx ctx7@latest library|docs`.
 
 <!-- BEGIN:nextjs-agent-feedback -->
