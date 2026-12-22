@@ -35,8 +35,8 @@ export function SidebarContent({ teacher, classroom, navItems }: SidebarContentP
       <div className="mt-2.5 border-t border-[#ECE0D0] pt-3.5">
         <div className="flex items-center gap-3 px-2 py-1.5">
           <Avatar
-            bgClassName="bg-[#F2937A]"
-            className="size-[38px] text-base text-white"
+            style={{ backgroundColor: teacher.avatarBg, color: teacher.avatarText }}
+            className="size-[38px] text-base"
           >
             {teacher.initial}
           </Avatar>

@@ -4,7 +4,7 @@ interface CategoryStyle {
   readonly label: string;
   readonly containerClassName: string;
   readonly dotClassName: string;
-  readonly textClassName: string;
+  readonly labelClassName: string;
 }
 
 const CATEGORY_STYLES: Record<PostCategory, CategoryStyle> = {
@@ -12,19 +12,19 @@ const CATEGORY_STYLES: Record<PostCategory, CategoryStyle> = {
     label: "LOGRO",
     containerClassName: "bg-[#CFEBD8]",
     dotClassName: "bg-[#3E9B6C]",
-    textClassName: "text-[#3E9B6C]",
+    labelClassName: "text-[#3E9B6C]",
   },
   actividad: {
     label: "ACTIVIDAD",
     containerClassName: "bg-[#C7E7F1]",
     dotClassName: "bg-[#2E89A6]",
-    textClassName: "text-[#2E89A6]",
+    labelClassName: "text-[#2E89A6]",
   },
   anuncio: {
     label: "ANUNCIO",
     containerClassName: "bg-[#CCD8F4]",
     dotClassName: "bg-[#4E72C8]",
-    textClassName: "text-[#4E72C8]",
+    labelClassName: "text-[#4E72C8]",
   },
 };
 
@@ -36,7 +36,7 @@ export function PostBadge({ category }: { readonly category: PostCategory }) {
       className={`flex items-center gap-[7px] rounded-full px-3 py-1.5 ${categoryStyle.containerClassName}`}
     >
       <span className={`size-2 rounded-full ${categoryStyle.dotClassName}`} />
-      <span className={`text-xs font-extrabold tracking-[0.5px] ${categoryStyle.textClassName}`}>
+      <span className={`text-xs font-extrabold tracking-[0.5px] ${categoryStyle.labelClassName}`}>
         {categoryStyle.label}
       </span>
     </div>
