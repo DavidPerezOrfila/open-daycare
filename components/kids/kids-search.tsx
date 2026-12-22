@@ -25,9 +25,16 @@ export function KidsSearch({ children, classroomName }: KidsSearchProps) {
     normalizeText(child.fullName).includes(normalizedQuery),
   );
   const countLabel = `${filtered.length} ${filtered.length === 1 ? "niño" : "niños"}`;
+  const statusLabel =
+    filtered.length === 0
+      ? `Sin resultados para «${query.trim()}»`
+      : countLabel;
 
   return (
     <>
+      <p role="status" aria-live="polite" className="sr-only">
+        {statusLabel}
+      </p>
       <div className="mb-[22px] flex items-center gap-[11px] rounded-[14px] border border-[#ECE0D0] bg-[#FFFDF9] px-4 py-3">
         <SearchIcon className="size-[18px] shrink-0 text-[#B0A290]" />
         <input

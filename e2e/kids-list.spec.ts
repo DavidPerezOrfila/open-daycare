@@ -16,7 +16,9 @@ test.describe("Listado /kids", () => {
       page.getByRole("searchbox", { name: "Buscar niño" }),
     ).toHaveAttribute("placeholder", "Buscar niño…");
     await expect(page.getByText("SALA SOLES", { exact: true })).toBeVisible();
-    await expect(page.getByText("8 niños", { exact: true })).toBeVisible();
+    await expect(
+      page.locator("span", { hasText: "8 niños" }),
+    ).toBeVisible();
 
     const cards = page.locator('main a[href^="/kids/"]');
     await expect(cards).toHaveCount(CHILDREN.length);
@@ -91,10 +93,31 @@ test.describe("Listado /kids", () => {
 
     await expect(page.locator('main a[href^="/kids/"]')).toHaveCount(0);
     await expect(
-      page.getByText("Sin resultados para «xyz»", { exact: true }),
+      page.locator("p:not(.sr-only)", {
+        hasText: "Sin resultados para «xyz»",
+      }),
     ).toBeVisible();
     await expect(search).toBeVisible();
     await expect(search).toHaveValue("xyz");
+  });
+
+  test("anuncia los resultados de búsqueda en una región viva", async ({
+    page,
+  }) => {
+    await page.goto("/kids");
+    const search = page.getByRole("searchbox", { name: "Buscar niño" });
+    const status = page.getByRole("status");
+
+    await expect(status).toHaveText("8 niños");
+
+    await search.fill("xyz");
+    await expect(status).toHaveText("Sin resultados para «xyz»");
+    await expect(
+      page.locator('main a[href^="/kids/"]'),
+    ).toHaveCount(0);
+
+    await search.fill("");
+    await expect(status).toHaveText("8 niños");
   });
 
   test("Agregar niño es un enlace estático que no cambia de página", async ({
