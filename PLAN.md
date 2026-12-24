@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-19
 - **Origen:** auditoría con `loop-design-check` del agente `spec-verifier`, del flujo `/spec-impl` y de `specs/SPEC-home-feed.md`.
-- **Estado:** Borrador
+- **Estado:** Completado
 
 ## Reglas del plan
 
@@ -200,7 +200,7 @@ Solo el humano marca `[x]` en esta lista.
 
 - **Fecha:** 2026-12-21
 - **Origen:** auditoría `ponytail-audit` del repositorio completo.
-- **Estado:** Borrador
+- **Estado:** Completado
 
 ## Reglas del plan de auditoría
 
