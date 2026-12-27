@@ -84,7 +84,7 @@ Valores tomados de `references/pantallas/login.dc.html`. Tipografías: `Fredoka`
 | Marca                  | Caja 46px con radio 14px y `SunIcon` blanco; "OpenDayCare" en Fredoka 21px peso 600                                                                        |
 | Titular del panel      | Fredoka 42px peso 600, interlineado 1.12; texto "El día de cada niño, compartido con su familia."                                                          |
 | Descripción del panel  | 17px, interlineado 1.6, blanco al 92 %, ancho máximo 430px                                                                                                 |
-| Pie del panel          | 14px, blanco al 90 %: "🌿 Guardería Sala Soles"                                                                                                             |
+| Pie del panel          | 14px, blanco al 90 %: "🌿 Guardería Sala Soles"                                                                                                            |
 | Formulario             | Ancho máximo 392px, padding lateral 40px, centrado vertical y horizontal                                                                                   |
 | Título                 | "Iniciar sesión", Fredoka 30px peso 600, margen inferior 6px                                                                                               |
 | Subtítulo              | "Ingresá para ver el día de hoy.", 15px, `#94887B`                                                                                                         |

@@ -1,21 +1,22 @@
-# Implementation Plan: Login (`login`)
+# Implementation Plan: Activación de cuenta (`account-activation`)
 
 ## Overview
 
-Construir la pantalla pública `/login` con el panel ilustrado y el formulario de acceso sin selector de roles. El envío valida con el navegador y navega al feed `/`; el enlace de activación apunta a `/activar-cuenta` para la capability siguiente.
+Construir la pantalla `/activar-cuenta` con los datos mock de la invitación de Mateo, el código y email precargados, contraseña vacía obligatoria y consentimiento de fotos obligatorio. El envío valida con el navegador y navega a `/`; el enlace inferior vuelve a `/login`.
 
 ## Architecture Decisions
 
-- `app/login/page.tsx`, `components/auth/login-layout.tsx` y el panel ilustrado son Server Components.
-- Solo `components/auth/login-form.tsx` es Client Component para usar `useRouter` al enviar.
-- No se envían credenciales por URL ni se persisten; los inputs son no controlados y usan validación nativa.
-- Se reutilizan `SunIcon` y las variables `--font-fredoka` / `--font-nunito`.
+- `app/activar-cuenta/page.tsx` es Server Component y contiene el encabezado, la tarjeta de invitación y el enlace inferior.
+- Solo `components/auth/activation-form.tsx` es Client Component para usar `useRouter` al enviar.
+- Los inputs son no controlados, usan validación nativa y no envían credenciales por URL ni las persisten.
+- El `CheckIcon` se agrega a `components/ui/icons.tsx` y se reutiliza `SunIcon`.
+- El checkbox nativo es accesible y está estilizado con `peer` para mostrar el check verde del mockup.
 
 ## Task List
 
-### Phase 1: Pantalla de login
+### Phase 1: Pantalla de activación
 
-- [ ] Task 1: Implementar `/login` con contrato visual, formulario accesible y responsive.
+- [ ] Task 1: Implementar `/activar-cuenta` con contrato visual, formulario accesible y responsive.
 
 ### Phase 2: Evidencia y verificación
 
@@ -26,7 +27,7 @@ Construir la pantalla pública `/login` con el panel ilustrado y el formulario d
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| El enlace a `/activar-cuenta` devuelve 404 hasta implementar la segunda capability | Medio | Verificar solo el `href` en esta rama |
+| Checkbox personalizado sin foco visible | Medio | `peer-focus-visible` con anillo y prueba de teclado |
 | Diferencias visuales en mobile | Bajo | Capturas en 375px y 320px contra el mockup |
 | Uso innecesario de cliente | Bajo | Aislar `"use client"` únicamente en el formulario |
 
