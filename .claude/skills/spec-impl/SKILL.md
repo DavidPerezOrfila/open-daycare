@@ -26,7 +26,7 @@ Branch-creation config:
 
 ## Instructions
 
-Follow these four phases in strict order. **Do not advance to the next phase if the previous one did not complete correctly.**
+Follow these four phases in order. Do not advance to the next phase if the previous one did not complete correctly.
 
 ---
 
@@ -54,7 +54,7 @@ Read the spec file you located in Phase 1 using the Read tool or `cat`.
 
 In the file's contents, look for the line that contains the spec's state. The header label is typically `**Status:**` (English) or `**Estado:**` (Spanish), but it may use any language. Match by position (status line near the top of the spec) and by the surrounding state machine, not by the exact label.
 
-**Absolute rule:** You can only continue if the state **means "Approved"** — regardless of the language used.
+You can only continue if the state means "Approved" — regardless of the language used.
 
 Treat any of the following (and their equivalents in other languages) as the **Approved** state and continue:
 
@@ -177,7 +177,7 @@ Once confirmed, follow these rules during the entire implementation:
 
 **Never commit automatically.** Not per step, not at the end. You write the code and show the diff; committing is the user's decision and the user's command. Only commit if they explicitly ask you to.
 
-**One rule above all:** implement what the spec says. If something in the spec looks suboptimal to you, mention it as an observation but implement what was agreed. Changes to the spec go into the spec, not into the code by surprise.
+Implement what the spec says. If something in the spec looks suboptimal to you, mention it as an observation but implement what was agreed. Changes to the spec go into the spec, not into the code by surprise.
 
 **Work rhythm:**
 

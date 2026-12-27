@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 `open-daycare`: app de guardería con Next.js 16 (App Router), React 19, Tailwind 4 (Turbopack) y TypeScript.
 
-- Rutas en `app/`; datos mock tipados en `app/_data/`; componentes en `components/{layout,feed,ui}/`.
+- Rutas en `app/`; datos mock tipados en `app/_data/`; componentes en `components/{layout,feed,kids,ui}/`.
 - Especificaciones en `specs/`. Flujo completo: `/spec` → aprobación humana (`Status: Approved`) → `/spec-impl` → `/spec-verifier` → aceptación humana (`Status: Implemented`). Solo un humano cambia `Status`; los cambios del verificador en `specs/` (checkboxes y líneas de evidencia) se revisan antes del merge. Los slash commands de OpenCode viven en `.opencode/commands/`.
 - `references/` son mockups de diseño: no se tocan ni se lintean. La UI va en español.
 - Plan de arreglos del bucle de verificación en [PLAN.md](PLAN.md): slices, orden recomendado y criterios de aceptación.
