@@ -176,3 +176,11 @@ export function AlertTriangleIcon(props: Omit<SvgProps, "children">) {
     </Svg>
   );
 }
+
+export function CheckIcon(props: Omit<SvgProps, "children">) {
+  return (
+    <Svg strokeWidth={3} {...props}>
+      <path d="M20 6 9 17l-5-5" />
+    </Svg>
+  );
+}
