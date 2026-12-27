@@ -205,7 +205,7 @@ Once confirmed, follow these rules during the entire implementation:
 ```text
 ✅ All steps of the plan are implemented.
 
-Next step: run /spec-verifier on this spec and review its report.
+Next step: run /spec-verifier from OpenCode (defined in `.opencode/commands/spec-verifier.md`; not a Claude Code command) on this spec and review its report.
 Only a human changes the spec's Status (for example to "Implemented");
 never change it yourself.
 ```
@@ -222,7 +222,7 @@ never change it yourself.
   Phase 3  →  git checkout -b spec-01-mvp-arkanoid → git checkout spec-01-mvp-arkanoid
               Shows objective, scope, plan and criteria
   Phase 4  →  Implements step by step with pauses
-              Ends by asking to run /spec-verifier; only a human changes Status
+              Ends by asking to run /spec-verifier (OpenCode); only a human changes Status
 
 /spec-impl 02-powerups  (state: Draft / Borrador)
 
