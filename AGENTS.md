@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 `open-daycare`: app de guardería con Next.js 16 (App Router), React 19, Tailwind 4 (Turbopack) y TypeScript.
 
 - Rutas en `app/`; datos mock tipados en `app/_data/`; componentes en `components/{layout,feed,ui}/`.
-- Especificaciones en `specs/`. Flujo completo: `/spec` → aprobación humana (`Status: Approved`) → `/spec-impl` → `/spec-verifier` → aceptación humana (`Status: Implemented`). Solo un humano cambia `Status`; los cambios del verificador en `specs/` (checkboxes y líneas de evidencia) se revisan antes del merge.
+- Especificaciones en `specs/`. Flujo completo: `/spec` → aprobación humana (`Status: Approved`) → `/spec-impl` → `/spec-verifier` → aceptación humana (`Status: Implemented`). Solo un humano cambia `Status`; los cambios del verificador en `specs/` (checkboxes y líneas de evidencia) se revisan antes del merge. Los slash commands de OpenCode viven en `.opencode/commands/`.
 - `references/` son mockups de diseño: no se tocan ni se lintean. La UI va en español.
 - Plan de arreglos del bucle de verificación en [PLAN.md](PLAN.md): slices, orden recomendado y criterios de aceptación.
 - `next.config.ts` activa `cacheComponents`, `partialPrefetching` y `experimental.agentFeedback`. Antes de escribir código con `fetch`, `params` o caché, leer la guía en `node_modules/next/dist/docs/`.
@@ -57,6 +57,14 @@ Continue the current user request without reporting immediately. Routine debuggi
 
 Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
 
-Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
