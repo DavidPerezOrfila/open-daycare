@@ -152,6 +152,14 @@ export function SearchIcon(props: Omit<SvgProps, "children">) {
   );
 }
 
+export function ChevronDownIcon(props: Omit<SvgProps, "children">) {
+  return (
+    <Svg strokeWidth={2.2} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Svg>
+  );
+}
+
 export function ChevronRightIcon(props: Omit<SvgProps, "children">) {
   return (
     <Svg strokeWidth={2.2} {...props}>

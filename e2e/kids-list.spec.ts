@@ -10,7 +10,7 @@ test.describe("Listado /kids", () => {
       page.getByRole("heading", { level: 1, name: "Niños" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Agregar niño" }),
+      page.getByRole("button", { name: "Agregar niño" }),
     ).toBeVisible();
     await expect(
       page.getByRole("searchbox", { name: "Buscar niño" }),
@@ -117,15 +117,16 @@ test.describe("Listado /kids", () => {
     await expect(search).toHaveValue("xyz");
   });
 
-  test("Agregar niño es un enlace estático que no cambia de página", async ({
-    page,
-  }) => {
+  test("Agregar niño abre el modal sin cambiar de página", async ({ page }) => {
     await page.goto("/kids");
-    const link = page.getByRole("link", { name: "Agregar niño" });
+    const button = page.getByRole("button", { name: "Agregar niño" });
 
-    await expect(link).toHaveAttribute("href", "#");
-    await link.click();
-    await expect(page).toHaveURL(/\/kids#?$/);
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(
+      page.getByRole("dialog", { name: "Agregar niño" }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/kids$/);
   });
 });
 
